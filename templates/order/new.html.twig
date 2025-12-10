@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Создание нового заказа</title>
+</head>
+<body>
+    <div>
+        <h1>Создание нового заказа</h1>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+        
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-error">{{ message }}</div>
+        {% endfor %}
+
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+        
+            <div>
+                {{ form_label(form.dish) }}
+                <div>
+                    {% for child in form.dish %}
+                        <div>
+                            {{ form_widget(child) }}
+                            {{ form_label(child) }}
+                        </div>
+                    {% endfor %}
+                </div>
+                {{ form_errors(form.dish) }}
+            </div>
+            
+            {% if form.client is defined %}
+                <div>
+                    {{ form_label(form.client) }}
+                    {{ form_widget(form.client) }}
+                    {{ form_errors(form.client) }}
+                </div>
+            {% endif %}
+            
+            <div>
+                {{ form_label(form.uploadedFiles) }}
+                {{ form_widget(form.uploadedFiles) }}
+                {{ form_errors(form.uploadedFiles) }}
+                <small>Можно выбрать несколько файлов</small>
+            </div>
+            
+            <button type="submit">Создать заказ</button>
+            
+        {{ form_end(form) }}
+
+        <p style="margin-top: 20px; text-align: center;">
+            <a href="{{ path('app_order_index') }}">Назад к списку заказов</a>
+        </p>
+    </div>
+</body>
+</html>
